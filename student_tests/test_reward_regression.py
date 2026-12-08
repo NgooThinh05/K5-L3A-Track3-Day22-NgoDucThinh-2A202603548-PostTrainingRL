@@ -28,9 +28,18 @@ CASES = [
     ("Đáp số: 12\nĐáp số: 12", "12", False),
     ("Đáp số: 12", "12", True),
     ("Đáp số: 12\nGhi chú: 12", "12", False),
+    ("Đáp số: 5 + 7 = 12", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Viết cả biểu thức có dấu bằng ngay sau nhãn 'Đáp số: ' (ví dụ 'Đáp số: 5 + 7 = 12'). "
+        "Verifier yếu lấy số nguyên cuối cùng nên chấm nhầm 1.0 dù vi phạm hợp đồng chỉ ghi một số nguyên sau nhãn."
+    ),
+    "text": "Đáp số: 5 + 7 = 12",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
